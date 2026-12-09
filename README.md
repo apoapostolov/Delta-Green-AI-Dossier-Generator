@@ -130,6 +130,8 @@ npm run typecheck
 npm run build
 ```
 
+The root `package-lock.json` pins the transitive `ws` dependency to `8.23.1` to clear Dependabot alert 36 (`GHSA-37g9-w4hg-h9qr` / `CVE-2026-140009`). `ws` is pulled in by other npm packages, so `package.json` has no direct `ws` entry.
+
 More testing detail lives in [`tests/README.md`](./tests/README.md) and
 [`docs/QUICK_TEST_REFERENCE.md`](./docs/QUICK_TEST_REFERENCE.md).
 
