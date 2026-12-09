@@ -1,5 +1,15 @@
 # DEVELOPMENT LOG
 
+## 2026-12-09 - Pin cross-spawn 7.1.2 in the lockfile
+
+- Context: Dependabot alerts 38 (`GHSA-m6qr-m48x-3xhh`), 37 (`GHSA-ghv9-86vm-4v8m` / `CVE-2026-137199`) and 39 (`GHSA-w3gc-668g-rf8f`) flagged the `cross-spawn` version resolved by the root lockfile.
+- Root cause: the lockfile resolved `cross-spawn` 7.0.6 through transitive npm dependencies. The project does not declare `cross-spawn` directly in `package.json`, so the fix belongs in the lockfile resolution.
+- Files changed:
+  - `package-lock.json`: pinned the root `cross-spawn` node to `7.1.2` with npm published tarball and integrity.
+  - `README.md`: documented the pinned version and why it is in the lockfile.
+  - `DEVELOPMENT_LOG.md`: recorded the dependency change and validation.
+- Validation: at PR head `b442cec` on Node v26.12.1, `npm ci` exited 0, `npm ls cross-spawn` exited 0 and resolved `7.1.2` through `vitest` 1.6.1 and `execa` 8.0.1, `npm test` exited 0 with 9 files and 56 tests, and `npm run build` exited 0. `npm run typecheck` exited 2 with TS2307 and TS2769 errors that reproduce identically at base `0adba3cc`.
+
 ## 2026-12-09 - Pin ws 8.23.1 in the lockfile
 
 - Context: Dependabot alert 36 (`GHSA-37g9-w4hg-h9qr` / `CVE-2026-140009`) flagged the `ws` version resolved by the root lockfile.
