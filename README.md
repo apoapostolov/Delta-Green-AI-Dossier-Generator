@@ -131,6 +131,7 @@ npm run build
 ```
 
 The root `package-lock.json` pins the transitive `ws` dependency to `8.23.1` to clear Dependabot alert 36 (`GHSA-37g9-w4hg-h9qr` / `CVE-2026-140009`). `ws` is pulled in by other npm packages, so `package.json` has no direct `ws` entry.
+The root `package-lock.json` pins the transitive `cross-spawn` dependency to `7.1.2` to clear Dependabot alerts 38 (`GHSA-m6qr-m48x-3xhh`), 37 (`GHSA-ghv9-86vm-4v8m` / `CVE-2026-137199`) and 39 (`GHSA-w3gc-668g-rf8f`). `cross-spawn` is pulled in by other npm packages, so `package.json` has no direct `cross-spawn` entry.
 
 More testing detail lives in [`tests/README.md`](./tests/README.md) and
 [`docs/QUICK_TEST_REFERENCE.md`](./docs/QUICK_TEST_REFERENCE.md).
