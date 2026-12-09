@@ -1,5 +1,15 @@
 # DEVELOPMENT LOG
 
+## 2026-12-09 - Pin ws 8.23.1 in the lockfile
+
+- Context: Dependabot alert 36 (`GHSA-37g9-w4hg-h9qr` / `CVE-2026-140009`) flagged the `ws` version resolved by the root lockfile.
+- Root cause: the lockfile resolved `ws` 8.18.3 through transitive npm dependencies. The project does not declare `ws` directly in `package.json`, so the fix belongs in the lockfile resolution.
+- Files changed:
+  - `package-lock.json`: pinned the root `ws` node to `8.23.1`.
+  - `README.md`: documented the pinned version and why it is in the lockfile.
+  - `DEVELOPMENT_LOG.md`: recorded the dependency change and validation.
+- Validation: `npm ci` completed, `npm ls ws` reported `8.23.1`, `npm test` passed 56 tests, and `npm run build` exited 0. `npm run typecheck` exited 2 with TS2307 and TS2769 failures identical to base `2ecc1cc6c11d131930c3277f1fe51b2f6b3812d2`.
+
 ## 2026-07-27 - Release v1.2.0
 
 - Version **1.2.0** (from changelog line 1.1.0 / package was 0.0.0).
