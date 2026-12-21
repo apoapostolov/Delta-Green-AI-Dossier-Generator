@@ -1,5 +1,15 @@
 # DEVELOPMENT LOG
 
+## 2026-12-21 - Pin vite 6.4.6 in the lockfile
+
+- Context: Dependabot alert 41 (`GHSA-p4f5-76q4-ffq7` / `CVE-2026-140097`), rated critical, flagged the `vite` version resolved by the root lockfile. The advisory covers a network-exposed development server that permits remote code execution, and the scope is development only.
+- Root cause: the lockfile resolved `vite` 6.3.6. `vite` is declared directly in `package.json` as a devDependency with the range `^6.2.0`, which already admits `6.4.6`, so `package.json` stays unchanged and the fix belongs in the lockfile resolution.
+- Files changed:
+  - `package-lock.json`: pinned the root `node_modules/vite` entry to `6.4.6` with the published npm tarball and integrity.
+  - `README.md`: documented the pinned version and why `package.json` needs no edit.
+  - `DEVELOPMENT_LOG.md`: recorded the dependency change and validation.
+- Validation: in worktree `C:/Users/theap/orca/workspaces/Delta-Green-AI-Dossier-Generator/megrim` at base SHA `63e4d45c455e16c948359ea6d4ab59ec1ba51471` on Node v26.12.1, `npm ci` exited 0 and added 311 packages with vite 6.4.6 resolved; `npm ls vite` exited 0 with `vite@6.4.6` at the root and deduped under `@vitejs/plugin-react@5.0.4`, and the installed `node_modules/vite/package.json` reads version `6.4.6`; `npm test` exited 0 with 9 test files and 56 tests passed; `npm run build` exited 0 with `vite v6.4.6`; `npm run typecheck` exited 2 with six TS2307 errors and one TS2769 error that reproduce identically at base SHA `0adba3ccd12893c5c89cfc1aab7a3cccfbc95d01`.
+
 ## 2026-12-09 - Pin cross-spawn 7.1.2 in the lockfile
 
 - Context: Dependabot alerts 38 (`GHSA-m6qr-m48x-3xhh`), 37 (`GHSA-ghv9-86vm-4v8m` / `CVE-2026-137199`) and 39 (`GHSA-w3gc-668g-rf8f`) flagged the `cross-spawn` version resolved by the root lockfile.
